@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ms-MY">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz Battle Roadmap: Fasa 1–3</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --ring: 0 0% 0%; }
+    html, body { font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji'; }
+    @media print { .no-print { display: none !important; } body { background: white !important; } }
+    
+    /* === CSS TAMBAHAN UNTUK ACCORDION FASA === */
+    .phase-trigger .phase-icon {
+      display: inline-block;
+      transition: transform 0.2s ease-in-out;
+      transform: rotate(-90deg); /* Lalai: Runtuh (menghala ke kanan) */
+      font-size: 0.8em;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+    .phase-trigger.is-open .phase-icon {
+      transform: rotate(0deg); /* Buka (menghala ke bawah) */
+    }
+    /* === TAMAT CSS TAMBAHAN === */
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-fuchsia-50 via-sky-50 to-emerald-50 text-slate-800">
+  <main class="mx-auto max-w-6xl px-4 py-8 sm:py-12">
+    
+    <div class="no-print mb-6 flex items-center justify-between gap-3 rounded-full bg-white/70 backdrop-blur px-5 py-3 shadow-sm ring-1 ring-slate-100">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-sky-400 to-indigo-500 text-white text-xl">⚔️</div>
+        <div>
+          <h1 class="text-lg font-extrabold leading-tight">Roadmap Quiz Battle</h1>
+          <p class="text-sm text-slate-600">3 FASA • Warna-kod Tailwind</p>
+        </div>
+      </div>
+      <div class="hidden sm:flex items-center gap-3">
+        <div class="text-right text-xs text-slate-600 leading-tight">
+          <span class="font-semibold">Oleh:</span> Firdaus (Learning)<br>
+          <span class="font-semibold">Kemaskini:</span> 29 Oktober 2025
+        </div>
+        <button onclick="window.print()" class="rounded-full px-3 py-1.5 text-sm font-semibold bg-white ring-1 ring-slate-200 hover:bg-slate-50 transition">🖨️ Cetak</button>
+      </div>
+    </div>
+
+    <section class="relative z-10 mb-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div class="rounded-2xl bg-white/80 backdrop-blur p-4 shadow ring-1 ring-slate-100">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Kod Warna Fasa</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-sm font-semibold text-emerald-700 ring-1 ring-emerald-200">🟢 FASA 1: Core</span>
+          <span class="inline-flex items-center gap-2 rounded-full bg-amber-50 px-3 py-1 text-sm font-semibold text-amber-700 ring-1 ring-amber-200">🟡 FASA 2: Retention</span>
+          <span class="inline-flex items-center gap-2 rounded-full bg-violet-50 px-3 py-1 text-sm font-semibold text-violet-700 ring-1 ring-violet-200">🟣 FASA 3: Ecosystem</span>
+        </div>
+      </div>
+      
+      <div class="rounded-2xl bg-white/80 backdrop-blur p-4 shadow ring-1 ring-slate-100">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Kategori</p>
+        <div class="flex flex-wrap gap-2 text-sm">
+          <div class="relative group">
+            <span class="badge bg-indigo-50 text-indigo-700 ring-indigo-200 cursor-help">Mekanik Teras</span>
+            <div class="absolute z-10 w-64 p-3 mt-1 text-sm text-slate-700 transition-all duration-150 bg-white rounded-lg shadow-xl ring-1 ring-slate-200 opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto translate-y-1 group-hover:translate-y-0 left-0 top-full">
+              <h4 class="font-bold text-indigo-700">Mekanik Teras</h4>
+              <p class="mt-1">Ciri-ciri utama semasa permainan (cth: Combo, Power-up, Soalan Bonus).</p>
+            </div>
+          </div>
+          <div class="relative group">
+            <span class="badge bg-amber-50 text-amber-700 ring-amber-200 cursor-help">Pra-Pertarungan</span>
+            <div class="absolute z-10 w-64 p-3 mt-1 text-sm text-slate-700 transition-all duration-150 bg-white rounded-lg shadow-xl ring-1 ring-slate-200 opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto translate-y-1 group-hover:translate-y-0 left-0 top-full">
+              <h4 class="font-bold text-amber-700">Pra-Pertarungan</h4>
+              <p class="mt-1">Persediaan sebelum perlawanan bermula (cth: Pilih topik, Match Preview).</p>
+            </div>
+          </div>
+          <div class="relative group">
+            <span class="badge bg-cyan-50 text-cyan-700 ring-cyan-200 cursor-help">Pasca-Pertarungan</span>
+            <div class="absolute z-10 w-64 p-3 mt-1 text-sm text-slate-700 transition-all duration-150 bg-white rounded-lg shadow-xl ring-1 ring-slate-200 opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto translate-y-1 group-hover:translate-y-0 left-0 top-full">
+              <h4 class="font-bold text-cyan-700">Pasca-Pertarungan</h4>
+              <p class="mt-1">Apa yang berlaku selepas perlawanan tamat (cth: Semak jawapan, Paparan markah).</p>
+            </div>
+          </div>
+          <div class="relative group">
+            <span class="badge bg-emerald-50 text-emerald-700 ring-emerald-200 cursor-help">Motivasi</span>
+            <div class="absolute z-10 w-64 p-3 mt-1 text-sm text-slate-700 transition-all duration-150 bg-white rounded-lg shadow-xl ring-1 ring-slate-200 opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto translate-y-1 group-hover:translate-y-0 left-0 top-full">
+              <h4 class="font-bold text-emerald-700">Motivasi</h4>
+              <p class="mt-1">Sistem ganjaran untuk galakkan pemain (cth: XP, Coins, Leaderboard, Misi).</p>
+            </div>
+          </div>
+          <div class="relative group">
+            <span class="badge bg-violet-50 text-violet-700 ring-violet-200 cursor-help">Komuniti & Sosial</span>
+            <div class="absolute z-10 w-64 p-3 mt-1 text-sm text-slate-700 transition-all duration-150 bg-white rounded-lg shadow-xl ring-1 ring-slate-200 opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto translate-y-1 group-hover:translate-y-0 left-0 top-full">
+              <h4 class="font-bold text-violet-700">Komuniti & Sosial</h4>
+              <p class="mt-1">Ciri yang menghubungkan pemain (cth: Rakan, Guild, Emotes, Pertandingan).</p>
+            </div>
+          </div>
+          <div class="relative group">
+            <span class="badge bg-rose-50 text-rose-700 ring-rose-200 cursor-help">Guru & Bilik Darjah</span>
+            <div class="absolute z-10 w-64 p-3 mt-1 text-sm text-slate-700 transition-all duration-150 bg-white rounded-lg shadow-xl ring-1 ring-slate-200 opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto translate-y-1 group-hover:translate-y-0 left-0 top-full">
+              <h4 class="font-bold text-rose-700">Guru & Bilik Darjah</h4>
+              <p class="mt-1">Alat khusus untuk kegunaan guru dalam kelas (cth: Dashboard, Kuiz Custom).</p>
+            </div>
+          </div>
+          <div class="relative group">
+            <span class="badge bg-slate-50 text-slate-700 ring-slate-200 cursor-help">Kualiti & Akses</span>
+            <div class="absolute z-10 w-64 p-3 mt-1 text-sm text-slate-700 transition-all duration-150 bg-white rounded-lg shadow-xl ring-1 ring-slate-200 opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto translate-y-1 group-hover:translate-y-0 left-0 top-full">
+              <h4 class="font-bold text-slate-700">Kualiti & Akses</h4>
+              <p class="mt-1">Penjagaan kualiti aplikasi dan soalan (cth: Lapor Soalan, kestabilan).</p>
+            </div>
+          </div>
+          <div class="relative group">
+            <span class="badge bg-sky-50 text-sky-700 ring-sky-200 cursor-help">Kesejahteraan</span>
+            <div class="absolute z-10 w-64 p-3 mt-1 text-sm text-slate-700 transition-all duration-150 bg-white rounded-lg shadow-xl ring-1 ring-slate-200 opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto translate-y-1 group-hover:translate-y-0 left-0 top-full">
+              <h4 class="font-bold text-sky-700">Kesejahteraan</h4>
+              <p class="mt-1">Ciri untuk kesihatan mental dan *growth mindset* pemain (cth: Mesej positif, Cooldown).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cards" class="grid grid-cols-1 gap-5">
+      
+      <article class="group rounded-3xl border border-emerald-200 bg-white/90 backdrop-blur p-5 shadow hover:shadow-lg transition">
+        <header class="mb-4 flex items-start justify-between gap-3 cursor-pointer phase-trigger is-open" role="button" tabindex="0">
+          <div>
+            <h2 class="text-xl font-extrabold flex items-center gap-2"><span class="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500"></span>FASA 1 — <span class="text-emerald-700">CORE</span> <span class="phase-icon">▼</span></h2>
+            <p class="text-sm text-slate-600 mt-1">Fokus: Membina keseronokan teras (Core Loop) yang lengkap & membuat pemain lekat.</p>
+          </div>
+          <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold uppercase tracking-wide text-emerald-700 ring-1 ring-emerald-200">Prioriti</span>
+        </header>
+        <div class="overflow-hidden rounded-2xl ring-1 ring-slate-100 phase-content">
+          <table class="w-full text-sm">
+            <thead class="bg-emerald-50/70">
+              <tr class="text-left text-slate-600">
+                <th class="px-4 py-2">Kategori</th>
+                <th class="px-4 py-2">Item Tindakan</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="row hover:bg-emerald-50/40 cursor-pointer" role="button" tabindex="0" data-item="4"><td class="px-4 py-2"> <span class="chip indigo">Mekanik Teras</span></td><td class="px-4 py-2">Tambah Combo Multiplier dan bonus kelajuan kecil</td></tr>
+              <tr class="row hover:bg-emerald-50/40 cursor-pointer" role="button" tabindex="0" data-item="6"><td class="px-4 py-2"> <span class="chip indigo">Mekanik Teras</span></td><td class="px-4 py-2">Tambah mekanik comeback (soalan akhir berganda)</td></tr>
+              <tr class="row hover:bg-emerald-50/40 cursor-pointer" role="button" tabindex="0" data-item="8"><td class="px-4 py-2"> <span class="chip indigo">Mekanik Teras</span></td><td class="px-4 py-2">Bangunkan Power-ups individu (50/50, tambah masa, hint)</td></tr>
+              <tr class="row hover:bg-emerald-50/40 cursor-pointer" role="button" tabindex="0" data-item="11"><td class="px-4 py-2"> <span class="chip cyan">Pasca-Pertarungan</span></td><td class="px-4 py-2">Bangunkan Review Battle (Semak Jawapan)</td></tr>
+              <tr class="row hover:bg-emerald-50/40 cursor-pointer" role="button" tabindex="0" data-item="12"><td class="px-4 py-2"> <span class="chip cyan">Pasca-Pertarungan</span></td><td class="px-4 py-2">Reka paparan keputusan dengan metrik utama</td></tr>
+              <tr class="row hover:bg-emerald-50/40 cursor-pointer" role="button" tabindex="0" data-item="14"><td class="px-4 py-2"> <span class="chip cyan">Pasca-Pertarungan</span></td><td class="px-4 py-2">Tambah CTA segera (Latih 5 soalan serupa / Topik lain)</td></tr>
+              <tr class="row hover:bg-emerald-50/40 cursor-pointer" role="button" tabindex="0" data-item="15"><td class="px-4 py-2"> <span class="chip emerald">Motivasi</span></td><td class="px-4 py-2">Cipta ekonomi aplikasi (Coins + XP + Pandai Store)</td></tr>
+              <tr class="row hover:bg-emerald-50/40 cursor-pointer" role="button" tabindex="0" data-item="16"><td class="px-4 py-2"> <span class="chip emerald">Motivasi</span></td><td class="px-4 py-2">Sistem levelling bar + bonus kemenangan</td></tr>
+              <tr class="row hover:bg-emerald-50/40 cursor-pointer" role="button" tabindex="0" data-item="17"><td class="px-4 py-2"> <span class="chip emerald">Motivasi</span></td><td class="px-4 py-2">Misi harian & Daily Battle Ticket</td></tr>
+              <tr class="row hover:bg-emerald-50/40 cursor-pointer" role="button" tabindex="0" data-item="28"><td class="px-4 py-2"> <span class="chip slate">Kualiti & Akses</span></td><td class="px-4 py-2">Butang Lapor Soalan + auto-quarantine</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="group rounded-3xl border border-amber-200 bg-white/90 backdrop-blur p-5 shadow hover:shadow-lg transition">
+        <header class="mb-4 flex items-start justify-between gap-3 cursor-pointer phase-trigger" role="button" tabindex="0">
+          <div>
+            <h2 class="text-xl font-extrabold flex items-center gap-2"><span class="inline-flex h-2.5 w-2.5 rounded-full bg-amber-500"></span>FASA 2 — <span class="text-amber-700">RETENTION</span> <span class="phase-icon">▼</span></h2>
+            <p class="text-sm text-slate-600 mt-1">Fokus: Menambah baik pengalaman & pilihan untuk buat pemain setia dan terus bermain.</p>
+          </div>
+          <span class="rounded-full bg-amber-50 px-3 py-1 text-xs font-bold uppercase tracking-wide text-amber-700 ring-1 ring-amber-200">Seterusnya</span>
+        </header>
+        <div class="overflow-hidden rounded-2xl ring-1 ring-slate-100 phase-content hidden">
+          <table class="w-full text-sm">
+            <thead class="bg-amber-50/70">
+              <tr class="text-left text-slate-600">
+                <th class="px-4 py-2">Kategori</th>
+                <th class="px-4 py-2">Item Tindakan</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="row hover:bg-amber-50/40 cursor-pointer" role="button" tabindex="0" data-item="1"><td class="px-4 py-2"><span class="chip amber">Pra-Pertarungan</span></td><td class="px-4 py-2">Reka Match Preview Card (topik + kesukaran)</td></tr>
+              <tr class="row hover:bg-amber-50/40 cursor-pointer" role="button" tabindex="0" data-item="2"><td class="px-4 py-2"><span class="chip amber">Pra-Pertarungan</span></td><td class="px-4 py-2">Pemilihan topik khusus / Rawak 🎲 dengan bonus</td></tr>
+              <tr class="row hover:bg-amber-50/40 cursor-pointer" role="button" tabindex="0" data-item="5"><td class="px-4 py-2"><span class="chip indigo">Mekanik Teras</span></td><td class="px-4 py-2">Lucky Question & Boss Question</td></tr>
+              <tr class="row hover:bg-amber-50/40 cursor-pointer" role="button" tabindex="0" data-item="10"><td class="px-4 py-2"><span class="chip indigo">Mekanik Teras</span></td><td class="px-4 py-2">Hint Unlock selepas streak betul</td></tr>
+              <tr class="row hover:bg-amber-50/40 cursor-pointer" role="button" tabindex="0" data-item="13"><td class="px-4 py-2"><span class="chip cyan">Pasca-Pertarungan</span></td><td class="px-4 py-2">Mesej kontekstual positif mengganti mesej generik</td></tr>
+              <tr class="row hover:bg-amber-50/40 cursor-pointer" role="button" tabindex="0" data-item="18"><td class="px-4 py-2"><span class="chip emerald">Motivasi</span></td><td class="px-4 py-2">Leaderboard mingguan setiap subjek</td></tr>
+              <tr class="row hover:bg-amber-50/40 cursor-pointer" role="button" tabindex="0" data-item="20"><td class="px-4 py-2"><span class="chip emerald">Motivasi</span></td><td class="px-4 py-2">Profil pemain diperkaya (statistik, topik kuat/lemah)</td></tr>
+              <tr class="row hover:bg-amber-50/40 cursor-pointer" role="button" tabindex="0" data-item="22"><td class="px-4 py-2"><span class="chip violet">Komuniti & Sosial</span></td><td class="px-4 py-2">Add Friend / Mark as Rival</td></tr>
+              <tr class="row hover:bg-amber-50/40 cursor-pointer" role="button" tabindex="0" data-item="26"><td class="px-4 py-2"><span class="chip rose">Guru & Bilik Darjah</span></td><td class="px-4 py-2">Teacher Dashboard (host room + data masa nyata)</td></tr>
+              <tr class="row hover:bg-amber-50/40 cursor-pointer" role="button" tabindex="0" data-item="30"><td class="px-4 py-2"><span class="chip sky">Kesejahteraan</span></td><td class="px-4 py-2">Mesej positif growth mindset</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="group rounded-3xl border border-violet-200 bg-white/90 backdrop-blur p-5 shadow hover:shadow-lg transition">
+        <header class="mb-4 flex items-start justify-between gap-3 cursor-pointer phase-trigger" role="button" tabindex="0">
+          <div>
+            <h2 class="text-xl font-extrabold flex items-center gap-2"><span class="inline-flex h-2.5 w-2.5 rounded-full bg-violet-500"></span>FASA 3 — <span class="text-violet-700">ECOSYSTEM</span> <span class="phase-icon">▼</span></h2>
+            <p class="text-sm text-slate-600 mt-1">Fokus: Membina komuniti aktif & meluaskan platform untuk kegunaan sekolah (B2B).</p>
+          </div>
+          <span class="rounded-full bg-violet-50 px-3 py-1 text-xs font-bold uppercase tracking-wide text-violet-700 ring-1 ring-violet-200">Wawasan</span>
+        </header>
+        <div class="overflow-hidden rounded-2xl ring-1 ring-slate-100 phase-content hidden">
+          <table class="w-full text-sm">
+            <thead class="bg-violet-50/70">
+              <tr class="text-left text-slate-600">
+                <th class="px-4 py-2">Kategori</th>
+                <th class="px-4 py-2">Item Tindakan</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="row hover:bg-violet-50/40 cursor-pointer" role="button" tabindex="0" data-item="3"><td class="px-4 py-2"><span class="chip amber">Pra-Pertarungan</span></td><td class="px-4 py-2">Ritual Pra-Pertarungan (warm-up, power-up draft, emoji)</td></tr>
+              <tr class="row hover:bg-violet-50/40 cursor-pointer" role="button" tabindex="0" data-item="7"><td class="px-4 py-2"><span class="chip indigo">Mekanik Teras</span></td><td class="px-4 py-2">Mod Solo, Team, Squad, Offline AI, King-of-the-Hill</td></tr>
+              <tr class="row hover:bg-violet-50/40 cursor-pointer" role="button" tabindex="0" data-item="9"><td class="px-4 py-2"><span class="chip indigo">Mekanik Teras</span></td><td class="px-4 py-2">Power-ups serangan/pertahanan (Kabur, Gegar, Perisai, Pencuri Masa)</td></tr>
+              <tr class="row hover:bg-violet-50/40 cursor-pointer" role="button" tabindex="0" data-item="19"><td class="px-4 py-2"><span class="chip emerald">Motivasi</span></td><td class="px-4 py-2">Liga bermusim (Bronze → Silver → Gold)</td></tr>
+              <tr class_row hover:bg-violet-50/40 cursor-pointer" role="button" tabindex="0" data-item="21"><td class="px-4 py-2"><span class="chip emerald">Motivasi</span></td><td class="px-4 py-2">Sistem lencana (Badges) yang boleh dipamerkan</td></tr>
+              <tr class="row hover:bg-violet-50/40 cursor-pointer" role="button" tabindex="0" data-item="23"><td class="px-4 py-2"><span class="chip violet">Komuniti & Sosial</span></td><td class="px-4 py-2">Reaksi emoji preset & mesej pra-set</td></tr>
+              <tr class="row hover:bg-violet-50/40 cursor-pointer" role="button" tabindex="0" data-item="24"><td class="px-4 py-2"><span class="chip violet">Komuniti & Sosial</span></td><td class="px-4 py-2">Guild / Clan / Squad System</td></tr>
+              <tr class="row hover:bg-violet-50/4f cursor-pointer" role="button" tabindex="0" data-item="25"><td class="px-4 py-2"><span class="chip violet">Komuniti & Sosial</span></td><td class="px-4 py-2">Pertandingan antara Kumpulan / Sekolah / Negeri</td></tr>
+              <tr class="row hover:bg-violet-50/40 cursor-pointer" role="button" tabindex="0" data-item="27"><td class="px-4 py-2"><span class="chip rose">Guru & Bilik Darjah</span></td><td class="px-4 py-2">Cipta kuiz custom guru (ikut topik/DSKP)</td></tr>
+              <tr class="row hover:bg-violet-50/40 cursor-pointer" role="button" tabindex="0" data-item="29"><td class="px-4 py-2"><span class="chip sky">Kesejahteraan</span></td><td class="px-4 py-2">Battle Cooldown selepas kalah berturut-turut</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <p class="mt-6 text-xs text-slate-500">© Daus — Roadmap ringkasan untuk perbincangan dalaman & pitch. Susun atur dan warna mengikut gaya pastel lembut + kad putih.</p>
+  </main>
+
+  <script>
+  // Badges/chips styling
+  document.querySelectorAll('.badge').forEach(el=>{
+    el.classList.add('inline-flex','items-center','gap-1.5','rounded-full','px-3','py-1','font-medium','ring-1');
+  });
+  const chipMap={indigo:['bg-indigo-50','text-indigo-700','ring-indigo-200'],amber:['bg-amber-50','text-amber-700','ring-amber-200'],cyan:['bg-cyan-50','text-cyan-700','ring-cyan-200'],emerald:['bg-emerald-50','text-emerald-700','ring-emerald-200'],violet:['bg-violet-50','text-violet-700','ring-violet-200'],rose:['bg-rose-50','text-rose-700','ring-rose-200'],slate:['bg-slate-50','text-slate-700','ring-slate-200'],sky:['bg-sky-50','text-sky-700','ring-sky-200']};
+  document.querySelectorAll('.chip').forEach(chip=>{chip.classList.add('inline-flex','items-center','gap-1.5','rounded-full','px-2.5','py-0.5','text-xs','font-semibold','ring-1');
+    const cls=chip.className.split(' ').find(c=>chipMap[c]); if(cls) chip.classList.add(...chipMap[cls]);});
+
+  // ==========================
+  // JS BARU: Accordion Fasa
+  // ==========================
+  document.querySelectorAll('.phase-trigger').forEach(header => {
+    header.addEventListener('click', (event) => {
+      // Dapatkan content (div) yang merupakan adik-beradik seterusnya
+      const content = header.nextElementSibling;
+      if (content && content.classList.contains('phase-content')) {
+        // Buka/tutup 'hidden'
+        content.classList.toggle('hidden');
+        // Buka/tutup kelas 'is-open' pada header untuk putarkan ikon
+        header.classList.toggle('is-open');
+      }
+    });
+    // Menjadikan ia boleh diakses oleh keyboard
+    header.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        header.click();
+      }
+    });
+  });
+
+  // =====================
+  // ACCORDION (single-open) - Untuk Baris
+  // =====================
+  // FIX: use a valid RegExp to convert new lines to <br>
+  const d=(s)=> s.replace(/\n/g,'<br>');
+
+  const itemDetails={
+    1:{fungsi:'Paparan sebelum perlawanan yang tunjuk topik & tahap kesukaran.',tujuan:'Pemain tahu cabaran yang bakal dihadapi.',contoh:d('📱 Kad di tengah skrin\n\n🧠 Topik: Pecahan\n🎯 Tahap: Sederhana\n⚔️ Lawan dijumpai: Alya, 87% ketepatan purata\n[Mulakan Pertarungan ▶️]')},
+    2:{fungsi:'Pemain boleh pilih topik tertentu, atau pilih “Rawak” untuk cabaran bonus.',tujuan:'—',contoh:d('🔘 Pilih Topik: Pecahan\n🔘 Rawak 🎲 (+15 XP bonus!)\n🔘 Algebra\n🔘 Nombor Bulat\n[Sahkan Pilihan ✅]\n\n“Anda pilih mod Rawak! Dapatkan +15 XP jika menang 💪”')},
+    3:{fungsi:'Aktiviti interaktif sebelum permainan bermula — latihan mini / pemilihan Power‑up / emoji.',tujuan:'Kurangkan tegang; naikkan energy sebelum game.',contoh:d('🎮 Ritual Pra‑Pertarungan\n🔹 [Latihan Pantas 15s]\n🔹 [Pilih Power‑up Awal ⚡]\n🔹 [Hantar Emoji Semangat 💪] ⇄ 😎')},
+    4:{fungsi:'Markah tambahan bila jawab betul berturut‑turut (Combo).',tujuan:'Rasa momentum & kepuasan tanpa tekanan masa berlebihan.',contoh:d('“🔥 COMBO x3! 30 markah tambahan!”\nBar kecil bawah nama pemain menyala dengan animasi api.')},
+    5:{fungsi:'Soalan khas dengan nilai berganda (Lucky/Boss).',tujuan:'Elemen kejutan & ketegangan positif di akhir game.',contoh:d('🍀 Lucky Question — Markah bonus jika betul\n👑 Boss Question — Tahap sukar (2x markah)\nEfek skrin emas + audio “ding”')},
+    6:{fungsi:'Peluang bangkit di soalan akhir (2x markah).',tujuan:'Kekalkan semangat hingga akhir; elak quit awal.',contoh:d('“💥 Soalan Akhir Berganda!”\nBar markah tunjuk potensi comeback (panah naik).')},
+    7:{fungsi:'Pelbagai mod: Solo, Team, Squad, Offline AI, King‑of-the-Hill.',tujuan:'Fleksibiliti bermain sendiri/kumpulan/offline.',contoh:d('🎮 Pilih Mod: 👤 Solo / 👥 Team (2v2) / 🧠 Squad (4v4) / 🤖 Offline AI / 👑 KOTH\n“Offline AI aktif — XP separuh.”')},
+    8:{fungsi:'Bantuan strategi semasa perlawanan (50/50, +Masa, Hint).',tujuan:'Naikkan kadar selesai battle tanpa korbankan pembelajaran.',contoh:d('❓ 7 × 8 = ?\n[🧩 50/50] [⏳ +Masa] [💡 Hint]\n“💡 Hint: Ini hasil darab antara nombor ganjil & genap.”')},
+    9:{fungsi:'Elemen PvP serangan/pertahanan (Kabur, Gegar, Perisai, Curi Masa).',tujuan:'Menyeronokkan & kompetitif.',contoh:d('[🌫️ Kabur] [⚡ Gegar] [🛡️ Perisai] [⏰ Curi Masa]\n“⚡ Anda menggoncang skrin lawan 2s” / “🛡️ Disekat!”')},
+    10:{fungsi:'Unlock hint percuma selepas streak betul (cth 5x).',tujuan:'Ganjaran berdasarkan konsistensi.',contoh:d('“🎉 Streak 5x! Dapat 1 Hint percuma” [💡 Guna Hint Sekarang]')},
+    11:{fungsi:'Semak semua soalan selepas tamat.',tujuan:'Faham kesilapan & kukuh pembelajaran.',contoh:d('📄 Semak Jawapan: tunjuk ✅/❌ + penjelasan ringkas\n[➡️ Seterusnya] [🔁 Ulang Topik Ini] +10 XP')},
+    12:{fungsi:'Paparan statistik utama (accuracy, masa, topik kuat/lemah).',tujuan:'Pemain nampak kekuatan & kelemahan.',contoh:d('Ketepatan 85% • Masa Purata 3.2s\nTopik Kuat: Pecahan • Lemah: Algebra\n“Hebat! Ketepatan ↑10% vs semalam”')},
+    13:{fungsi:'Ganti mesej generik dengan mesej kontekstual positif.',tujuan:'Motivasi tindakan seterusnya, bukan sekadar kalah/menang.',contoh:d('Bukan “Kalah. Cuba lagi.” →\n“Beza 1 markah — lajukan ±3s/soalan untuk menang!”')},
+    14:{fungsi:'CTA segera selepas game (latih serupa / nota topik).',tujuan:'Aktifkan core loop pembelajaran serta‑merta.',contoh:d('“Fokus: Algebra — 60% betul”\n[🔁 Latih 5 Soalan Serupa] [📘 Buka Nota]')},
+    15:{fungsi:'Ekonomi meta (Coins + XP + Store).',tujuan:'Motivasi jangka panjang & ganjaran berterusan.',contoh:d('“🏆 +25 XP +50 Coins” → [🛒 Store]\n🎨 Avatar 100 • 🎧 SFX 250 • 💎 Power‑up 500')},
+    16:{fungsi:'Level bar & bonus kemenangan.',tujuan:'Rasa kemajuan & streak motivation.',contoh:d('[██████░░] Level 7→8 • 🎉 Bonus: +1 Power‑up +20 XP')},
+    17:{fungsi:'Misi & tiket harian.',tujuan:'Kekalkan log masuk & sesi konsisten.',contoh:d('✅ 10 betul (+20 XP) • ☐ Menang 3 (+1 tiket)\n“Kembali esok untuk bonus 🎁”')},
+    18:{fungsi:'Leaderboard mingguan ikut subjek.',tujuan:'Persaingan sihat & pengiktirafan.',contoh:d('📊 Matematik — ranking, accuracy, kemenangan, hadiah')},
+    19:{fungsi:'Liga bermusim (Bronze→Gold).',tujuan:'Aspirasi jangka panjang & status.',contoh:d('Season Progress: Silver II (56/100) • Tamat 3 hari lagi')},
+    20:{fungsi:'Profil diperkaya (statistik & kekuatan/kelemahan).',tujuan:'Refleksi kemajuan & peribadikan latihan.',contoh:d('Profil Alia: Kuat Pecahan, Lemah Algebra • Accuracy 83% • Streak 9')},
+    21:{fungsi:'Lencana pencapaian (badges).',tujuan:'Rasa pencapaian & pamer status.',contoh:d('🏅 Math Mastery • 🔥 Streak Legend • 💬 Mentor Junior')},
+    22:{fungsi:'Add Friend / Mark as Rival.',tujuan:'Interaksi sosial & persaingan positif.',contoh:d('[➕ Tambah Rakan] [🔥 Jadikan Rival] → notifikasi rival')},
+    23:{fungsi:'Reaksi emoji preset & mesej pra‑set.',tujuan:'Komunikasi pantas tanpa ganggu pembelajaran.',contoh:d('[😎 GG] [👏 Nice Try] [🔥 Hebat] [🤝 GLHF] — gelembung 1–2s')},
+    24:{fungsi:'Guild/Clan/Squad.',tujuan:'Kolaborasi & tugasan bersama.',contoh:d('🏰 Guild Champions • Ahli 12/20 • Tugasan: 100 kemenangan')},
+    25:{fungsi:'Pertandingan antara kumpulan/sekolah/negeri.',tujuan:'Komuniti luas & sense of belonging.',contoh:d('🏫 SMK A vs SMK B • 87–85 • [Sertai Battle Sekolah Anda]')},
+    26:{fungsi:'Teacher Dashboard (host room + data masa nyata).',tujuan:'Jadikan alat bantu mengajar interaktif.',contoh:d('🧑‍🏫 Kelas 5 Arif • Aktif 18/20 • Accuracy 73% • [CSV]')},
+    27:{fungsi:'Cipta kuiz custom guru (ikut topik/DSKP).',tujuan:'Personalisasi bahan ikut keperluan kelas.',contoh:d('📝 Cipta Kuiz • Topik DSKP: 2.1.2 • [Simpan & Guna]')},
+    28:{fungsi:'Lapor soalan + auto‑quarantine.',tujuan:'Kekalkan kualiti & integriti bank soalan.',contoh:d('📢 Lapor Soalan → disisih automatik sehingga disemak • “Terima kasih!”')},
+    29:{fungsi:'Battle cooldown selepas kalah berturut‑turut.',tujuan:'Elak tekanan & keletihan kognitif.',contoh:d('🧘‍♀️ “Tewas 3 kali. Rehat 10 minit atau latihan topik lemah.”')},
+    30:{fungsi:'Mesej positif berasaskan growth mindset.',tujuan:'Lihat kesilapan sebagai peluang belajar.',contoh:d('“Setiap kesilapan bawa anda lebih dekat kepada kefahaman 🌱”')}
+  };
+
+  // Attach accordion behavior to all rows that have data-item
+  function closeAll(){ document.querySelectorAll('tr.detail-row').forEach(r=>r.remove()); }
+  function buildDetailHTML(obj){
+    return `
+      <div class="rounded-2xl bg-white ring-1 ring-slate-200 p-4">
+        <div class="grid gap-3 text-sm text-slate-700">
+          <div><span class="font-semibold">Fungsi:</span> ${obj.fungsi||'-'}</div>
+          ${obj.tujuan?`<div><span class="font-semibold">Tujuan:</span> ${obj.tujuan}</div>`:''}
+          ${obj.contoh?`<div><span class=\"font-semibold\">Contoh UI:</span><div class=\"mt-1 whitespace-pre-line\">${obj.contoh}</div></div>`:''}
+        </div>
+      </div>`;
+  }
+
+  function openDetailById(id){
+    const row=[...document.querySelectorAll('tbody .row')].find(r=>parseInt(r.getAttribute('data-item'))===id);
+    if(!row) return false;
+    const isOpen=row.nextElementSibling?.classList.contains('detail-row');
+    closeAll();
+    if(isOpen) return true;
+    const detail=document.createElement('tr');
+    detail.className='detail-row bg-slate-50/40';
+    const td=document.createElement('td'); 
+    td.colSpan=2; // colspan=2 kerana kolum 'No' tiada
+    td.className='px-4 py-3';
+    td.innerHTML=buildDetailHTML(itemDetails[id]);
+    detail.appendChild(td); row.after(detail);
+    return true;
+  }
+
+  document.querySelectorAll('tbody .row').forEach(tr=>{
+    tr.classList.add('cursor-pointer');
+    tr.addEventListener('click',()=>{
+      const id=parseInt(tr.getAttribute('data-item')||'0',10); if(!id||!itemDetails[id]) return;
+      const wasOpen=tr.nextElementSibling?.classList.contains('detail-row');
+      closeAll();
+      if(!wasOpen) openDetailById(id);
+    });
+  });
+
+  // Close on Escape
+  document.addEventListener('keydown',(e)=>{ if(e.key==='Escape') closeAll(); });
+  
+  </script>
+</body>
+</html>
